@@ -88,6 +88,14 @@ pre.src{margin:0;padding:16px 18px;background:var(--code-bg);color:var(--code-in
 .form textarea{min-height:76px;resize:vertical;line-height:1.6}
 .form input:focus,.form textarea:focus{outline:3px solid var(--teal-l);border-color:var(--teal)}
 .quote{font-family:var(--display);color:var(--ink);font-size:22px;line-height:1.5;border-left:4px solid var(--terra);padding:4px 0 4px 18px;margin:0;max-width:30em}
+.tabpanel{display:flex;flex-direction:column;gap:28px}
+.tabpanel[hidden]{display:none}
+nav a.on{background:var(--terra);color:#fff}
+nav a.on .no{color:#fff}
+nav .subs{list-style:none;margin:2px 0 8px 54px;padding:0;display:none;flex-direction:column;gap:0}
+nav li.open .subs{display:flex}
+nav .subs a{font-size:15px;padding:4px 10px;color:var(--muted)}
+.nexttab{display:flex;justify-content:flex-end}
 footer{color:var(--muted);font-size:15px;padding:8px 0 0}
 @media (max-width:860px){
   body{font-size:17px}
@@ -96,6 +104,8 @@ footer{color:var(--muted);font-size:15px;padding:8px 0 0}
   nav ol{flex-direction:row;flex-wrap:wrap;gap:6px}
   nav a{border:1px solid var(--line);background:var(--card);padding:5px 10px;font-size:14px}
   nav a .no{min-width:0}
+  nav .subs,nav li.open .subs{display:none}
+  nav a.on{border-color:var(--terra)}
   section.slide{padding:22px 18px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -103,23 +113,18 @@ footer{color:var(--muted);font-size:15px;padding:8px 0 0}
 </head>
 <body>
 <div class="wrap">
-<nav aria-label="슬라이드 순서">
+<nav aria-label="탭">
   <p class="brand">수업도, 평가도<br>바꿀 수 있어요</p>
-  <p class="sub">실습 자료실 · 슬라이드 순서대로</p>
-  <ol>
-    <li><a href="#start"><span class="no">시작</span>준비물과 바로가기</a></li>
-    <li><a href="#tutor"><span class="no">02</span>AI에게 세 줄 부탁</a></li>
-    <li><a href="#p0"><span class="no">실습 0</span>앱스크립트 구조 익히기</a></li>
-    <li><a href="#key"><span class="no">준비</span>Gemini 열쇠(API 키)</a></li>
-    <li><a href="#p1"><span class="no">실습 1</span>학습지 도구</a></li>
-    <li><a href="#p2"><span class="no">실습 2</span>우리반 게시판</a></li>
-    <li><a href="#studio0"><span class="no">2-1</span>스튜디오 기본 알기</a></li>
-    <li><a href="#studio"><span class="no">2-2</span>스튜디오가 글 읽기</a></li>
-    <li><a href="#p3"><span class="no">실습 3</span>교과서 학습지 생성기</a></li>
-    <li><a href="#share"><span class="no">나눔</span>동료와 나눠 쓰기</a></li>
-    <li><a href="#assess"><span class="no">04</span>평가에 쓰는 부탁</a></li>
-    <li><a href="#safe"><span class="no">05</span>안전하게 시작하기</a></li>
-    <li><a href="#idea"><span class="no">마지막</span>내 교과 도구 구상</a></li>
+  <p class="sub">실습 자료실 · 탭을 눌러 차례로 봐요</p>
+  <ol class="tabs">
+    <li class="grp" data-tab="tab-start"><a data-tab="tab-start" href="#tab-start"><span class="no">시작</span>준비물과 바로가기</a></li>
+    <li class="grp" data-tab="tab-class"><a data-tab="tab-class" href="#tab-class"><span class="no">수업</span>AI에게 세 줄 부탁</a></li>
+    <li class="grp" data-tab="tab-p0"><a data-tab="tab-p0" href="#tab-p0"><span class="no">실습 0</span>앱스크립트 구조 익히기</a><ol class="subs"><li><a href="#p0">앱스크립트 구조 익히기</a></li><li><a href="#key">Gemini 열쇠(API 키)</a></li></ol></li>
+    <li class="grp" data-tab="tab-p1"><a data-tab="tab-p1" href="#tab-p1"><span class="no">실습 1</span>학습지 도구</a></li>
+    <li class="grp" data-tab="tab-p2"><a data-tab="tab-p2" href="#tab-p2"><span class="no">실습 2</span>우리반 게시판 · 스튜디오</a><ol class="subs"><li><a href="#p2">우리반 게시판</a></li><li><a href="#studio0">2-1 스튜디오 기본 알기</a></li><li><a href="#studio">2-2 스튜디오가 글 읽기</a></li></ol></li>
+    <li class="grp" data-tab="tab-p3"><a data-tab="tab-p3" href="#tab-p3"><span class="no">실습 3</span>교과서 학습지 생성기</a></li>
+    <li class="grp" data-tab="tab-share"><a data-tab="tab-share" href="#tab-share"><span class="no">나눔 · 평가</span>동료와 나누고 평가에 쓰기</a><ol class="subs"><li><a href="#share">동료와 나눠 쓰기</a></li><li><a href="#assess">평가에 쓰는 부탁</a></li><li><a href="#safe">안전하게 시작하기</a></li></ol></li>
+    <li class="grp" data-tab="tab-idea"><a data-tab="tab-idea" href="#tab-idea"><span class="no">마지막</span>내 교과 도구 구상</a></li>
   </ol>
 </nav>
 
@@ -130,6 +135,7 @@ footer{color:var(--muted);font-size:15px;padding:8px 0 0}
   <p class="lead">연수에서 쓴 부탁 글(프롬프트), 완성 코드, 사본 링크를 슬라이드 순서대로 모았어요. [복사]를 눌러 그대로 붙여 넣으면 돼요.</p>
 </header>
 
+<div class="tabpanel" id="tab-start" role="region" aria-label="시작">
 <section class="slide" id="start">
   <div><p class="kicker">시작</p><h2>준비물과 바로가기를 확인해요</h2></div>
   <ul class="dots">
@@ -150,7 +156,10 @@ footer{color:var(--muted);font-size:15px;padding:8px 0 0}
     <div class="cardlet"><b>완성 코드로 시작</b><span>Gemini 답이 다르게 나왔을 때 완성 코드를 붙여 넣어요</span></div>
   </div>
 </section>
+<div class="nexttab"><a class="btn main" href="#tab-class">다음 탭: 수업 · AI에게 세 줄 부탁 →</a></div>
+</div>
 
+<div class="tabpanel" id="tab-class" role="region" aria-label="수업">
 <section class="part"><span class="no">02</span><div><h2>수업이 먼저 다채로워져요</h2><p>생각이 일어나는 수업이 있어야 볼 만한 기록도 생겨요</p></div></section>
 
 <section class="slide" id="tutor">
@@ -171,7 +180,10 @@ footer{color:var(--muted);font-size:15px;padding:8px 0 0}
   <div class="note">선생님마다 내 교과 · 오늘 주제로 바꿔 써요. 위 두 칸에 적으면 부탁 글에 바로 들어가요. 교과·주제가 있어야 AI가 엉뚱한 이야기로 새지 않고, 아이 생각을 오늘 수업 안에서 키워요</div>
   <div class="note">대화 전체가 아니라 네 가지만 봐요: 질문 · 근거 · 검증 · 고친 이유</div>
 </section>
+<div class="nexttab"><a class="btn main" href="#tab-p0">다음 탭: 실습 0 · 앱스크립트 구조 익히기 →</a></div>
+</div>
 
+<div class="tabpanel" id="tab-p0" role="region" aria-label="실습 0">
 <section class="part"><span class="no">03</span><div><h2>코딩 없이 도구를 만들어요</h2><p>말로 주문하면 Gemini가 코드를 쓰고, 구글 자동화 도구(앱스크립트)가 대신 돌려 줘요</p></div></section>
 
 <section class="slide" id="p0">
@@ -256,7 +268,10 @@ function askGemini() {
   </div>
   <div class="warn">키는 비밀번호와 같아요. 코드 안이나 채팅방에 적지 않아요. 시트를 복사해도 키는 따라가지 않아서, 사본마다 새로 넣어요</div>
 </section>
+<div class="nexttab"><a class="btn main" href="#tab-p1">다음 탭: 실습 1 · 학습지 도구 →</a></div>
+</div>
 
+<div class="tabpanel" id="tab-p1" role="region" aria-label="실습 1">
 <section class="slide" id="p1">
   <div><p class="kicker">실습 1</p><h2>Gemini로 학습지 도구를 만들어요</h2></div>
   <ul class="dots">
@@ -516,7 +531,10 @@ function callClaude_(prompt, refPart) {
   <div class="note">모델은 claude-haiku-5-5가 가장 싸고 빨라요(학습지 한 장에 1원도 안 되는 수준). 더 꼼꼼한 글이 필요하면 claude-sonnet-5-5로 바꿔요</div>
   <div class="warn">연수에서는 무료로 바로 따라 할 수 있는 Gemini로 해요. Claude는 학교에서 결제 · 개인정보 규정을 먼저 확인하고 써요</div>
 </section>
+<div class="nexttab"><a class="btn main" href="#tab-p2">다음 탭: 실습 2 · 우리반 게시판 · 스튜디오 →</a></div>
+</div>
 
+<div class="tabpanel" id="tab-p2" role="region" aria-label="실습 2">
 <section class="slide" id="p2">
   <div><p class="kicker">실습 2</p><h2>패들렛처럼 쓰는 우리반 게시판을 만들어요</h2></div>
   <div class="cards">
@@ -1119,7 +1137,10 @@ function safe_(v) {
   </div>
   <div class="note">AI 초안을 그대로 보내지 않아요. '분석' 탭의 되묻기 질문을 고쳐서 '교사 코멘트' 칸에 붙여 넣어요. 실습이 끝나면 안 쓰는 플로우는 꺼요</div>
 </section>
+<div class="nexttab"><a class="btn main" href="#tab-p3">다음 탭: 실습 3 · 교과서 학습지 생성기 →</a></div>
+</div>
 
+<div class="tabpanel" id="tab-p3" role="region" aria-label="실습 3">
 <section class="slide" id="p3">
   <div><p class="kicker">실습 3</p><h2>교과서 한 권으로 학습지를 계속 만들어요</h2></div>
   <ul class="dots">
@@ -1466,7 +1487,10 @@ function toast_(msg) {
   </table></div>
   <div class="note">숫자는 Google이 바꿀 수 있어요. <a href="https://developers.google.com/apps-script/guides/services/quotas" target="_blank" rel="noopener">Google 공식 한도 안내</a>에서 확인해요</div>
 </section>
+<div class="nexttab"><a class="btn main" href="#tab-share">다음 탭: 나눔 · 평가 · 동료와 나누고 평가에 쓰기 →</a></div>
+</div>
 
+<div class="tabpanel" id="tab-share" role="region" aria-label="나눔 · 평가">
 <section class="slide" id="share">
   <div><p class="kicker">나눔</p><h2>잘 만든 도구를 동료와 나눠 써요</h2></div>
   <ol class="steps">
@@ -1521,7 +1545,10 @@ function toast_(msg) {
   </div>
   <p class="quote">자동화한 건 절차, 판단은 여전히 선생님이에요</p>
 </section>
+<div class="nexttab"><a class="btn main" href="#tab-idea">다음 탭: 마지막 · 내 교과 도구 구상 →</a></div>
+</div>
 
+<div class="tabpanel" id="tab-idea" role="region" aria-label="마지막">
 <section class="part"><span class="no">끝</span><div><h2>이제 내 교과 차례예요</h2><p>오늘 만든 도구를 따라 쓰는 데서 멈추지 않고, 내 수업에 맞는 도구를 구상해요</p></div></section>
 
 <section class="slide" id="idea">
@@ -1566,6 +1593,7 @@ function toast_(msg) {
   <div class="links"><span data-slot="ideas"></span></div>
   <div class="note">적은 내용은 이 화면에만 있어요. 창을 닫으면 사라지니 꼭 복사해서 나눔판에 올려요. 나눔판은 링크를 아는 누구나 볼 수 있으니 학생 이름 · 성적은 적지 않아요</div>
 </section>
+</div>
 
 <footer>연수 실습 자료실 · 코드는 자유롭게 복사해 고쳐 쓰세요. AI가 만든 결과는 모두 초안이에요. 마지막 확인은 선생님이 해요.</footer>
 </main>
@@ -1631,6 +1659,35 @@ document.querySelectorAll("[data-slot]").forEach(function(el){
   }
   document.getElementById("tu-subject").addEventListener("input", upd);
   document.getElementById("tu-topic").addEventListener("input", upd);
+})();
+(function(){
+  const panels=[].slice.call(document.querySelectorAll(".tabpanel"));
+  function show(p, target){
+    panels.forEach(function(x){ x.hidden = x!==p; });
+    document.querySelectorAll("nav li.grp").forEach(function(li){
+      const on = li.dataset.tab===p.id; li.classList.toggle("open", on);
+      const a = li.querySelector("a[data-tab]"); a.classList.toggle("on", on);
+      if (on) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+    });
+    if (target && target!==p) target.scrollIntoView({block:"start"});
+    else window.scrollTo(0,0);
+  }
+  function go(hash, push){
+    const el = hash && hash.length>1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    const p = el ? (el.classList.contains("tabpanel") ? el : el.closest(".tabpanel")) : null;
+    if (!p) { show(panels[0], null); return; }
+    show(p, el);
+    if (push) history.pushState(null, "", hash);
+  }
+  document.addEventListener("click", function(e){
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const h = a.getAttribute("href"); if (h.length<2) return;
+    const el = document.getElementById(h.slice(1));
+    if (!el || !(el.classList.contains("tabpanel") || el.closest(".tabpanel"))) return;
+    e.preventDefault(); go(h, true);
+  });
+  window.addEventListener("popstate", function(){ go(location.hash, false); });
+  go(location.hash, false);
 })();
 document.addEventListener("click", function(e){
   const b = e.target.closest("button.copy"); if (!b) return;
