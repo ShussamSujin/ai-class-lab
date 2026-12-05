@@ -160,15 +160,23 @@ footer{color:var(--muted);font-size:15px;padding:8px 0 0}
     <div class="cardlet"><b>③ 주소 다시 만들기(배포)</b><span>웹 앱 주소는 복사되지 않아요. [새 배포]로 내 주소를 만들고 자동 실행(트리거)도 다시 켜요</span></div>
   </div>
   <div class="warn">나누기 전에 확인해요: 시트에 학생 이름·이메일·성적이 남아 있지 않나요? 코드 안에 API 키를 직접 쓰지 않았나요?</div>
-  <h3>내가 만든 웹 앱을 웹 앱 나눔판에 올려요</h3>
+  <h3>오늘 실습한 것을 나눔판에 올려요</h3>
   <p class="quote">다른 선생님이 만든 웹 앱을 직접 눌러 보고, 내 수업에 맞게 가져가요</p>
   <ol class="steps">
     <li>앱스크립트에서 [배포 → 배포 관리]를 열고 웹 앱 주소(…/exec)를 복사해요</li>
-    <li>아래 [웹 앱 나눔판 열기]를 누르고 오른쪽 아래 ＋를 눌러요. 로그인 없이 누구나 올릴 수 있어요</li>
+    <li>아래 [실습 나눔판 열기]를 누르고, 내가 한 실습 칸 아래의 ＋를 눌러요. 로그인 없이 누구나 올릴 수 있어요</li>
     <li>제목에 웹 앱 이름, 본문에 한 줄 소개와 써 보는 방법을 적고, 교과를 골라요</li>
-    <li>링크 칸에 웹 앱 주소를 붙여 넣어요. 화면 캡처를 함께 올리면 더 잘 보여요</li>
-    <li>따라 만들 수 있게 시트 사본 주소(…/copy)도 본문에 함께 적어요</li>
+    <li>링크 칸에 웹 앱 주소(실습 2)나 시트 사본 주소(실습 0 · 1 · 3)를 붙여 넣어요. 스튜디오 플로우는 화면 캡처를 올려요</li>
+    <li>웹 앱을 올릴 때는 따라 만들 수 있게 시트 사본 주소(…/copy)도 본문에 함께 적어요</li>
   </ol>
+  <div class="cards">
+    <div class="cardlet"><b>실습 0 · 앱스크립트 첫 도구</b><span>시트 사본 주소 · 무엇을 바꿔 봤는지</span></div>
+    <div class="cardlet"><b>실습 1 · 학습지 도구</b><span>시트 사본 주소 · 만든 학습지 캡처</span></div>
+    <div class="cardlet"><b>실습 2 · 우리반 게시판</b><span>웹 앱 주소(…/exec) · 게시판 화면 캡처</span></div>
+    <div class="cardlet"><b>실습 2-2 · 스튜디오 플로우</b><span>플로우 화면 캡처 · 쓴 부탁 글</span></div>
+    <div class="cardlet"><b>실습 3 · 교과서 학습지 생성기</b><span>시트 사본 주소 · 만든 학습지 캡처</span></div>
+    <div class="cardlet"><b>내 교과 도구</b><span>오늘 새로 만들거나 고친 도구 · 교과를 꼭 골라요</span></div>
+  </div>
   <div class="links"><span data-slot="apps"></span></div>
   <div class="note">웹 앱 주소는 배포할 때 정한 사람만 열려요. "내 도메인 사용자"로 배포했다면 같은 학교 · senedu 계정만 열 수 있어요. 다른 곳 선생님은 함께 올린 사본 주소로 내 것을 만들어 써요</div>
   <div class="warn">나눔판은 링크를 아는 누구나 볼 수 있어요. 학생 글이 담긴 화면은 이름이 보이지 않게 가리고 올려요. 시험용 글로 채운 화면이면 더 좋아요</div>
@@ -225,7 +233,7 @@ const LINKS = {
   ideas: "https://padlet.com/gajungssamzzang/padlet-s02634e6140xrfblrks7",
   apps:  "https://padlet.com/gajungssamzzang/1205"
 };
-const LABELS = {deck:"강의 슬라이드 보기", copy0:"실습 0 시트 사본 만들기", copy1:"학습지 도구 사본 만들기", copy2:"우리반 게시판 사본 만들기", copy3:"교과서 학습지 생성기 사본 만들기", ideas:"아이디어 나눔판(패들렛) 열기", apps:"웹 앱 나눔판(패들렛) 열기"};
+const LABELS = {deck:"강의 슬라이드 보기", copy0:"실습 0 시트 사본 만들기", copy1:"학습지 도구 사본 만들기", copy2:"우리반 게시판 사본 만들기", copy3:"교과서 학습지 생성기 사본 만들기", ideas:"아이디어 나눔판(패들렛) 열기", apps:"실습 나눔판(패들렛) 열기"};
 document.querySelectorAll("[data-slot]").forEach(function(el){
   const k = el.dataset.slot, url = LINKS[k];
   if (url) {
