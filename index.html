@@ -155,13 +155,19 @@ footer{color:var(--muted);font-size:15px;padding:8px 0 0}
 
 <section class="slide" id="tutor">
   <div><p class="kicker">02 · 질문을 되돌려 주는 짝</p><h2>AI에게 세 줄만 부탁해요</h2></div>
+  <div class="form" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+    <label>내 교과<input id="tu-subject" type="text" placeholder="예: 과학" autocomplete="off"></label>
+    <label>오늘 주제<input id="tu-topic" type="text" placeholder="예: 식물의 광합성" autocomplete="off"></label>
+  </div>
   <div class="block">
     <div class="block-head"><span class="name">세 줄 부탁 (소크라테스 튜터)<span class="hint">Gemini·Gem 지침에 붙여 넣어요</span></span><button class="copy" data-copy="t-tutor">복사</button></div>
-    <pre class="prompt" id="t-tutor">너는 중학생의 생각을 키우는 튜터야.
+    <pre class="prompt" id="t-tutor">너는 중학교 [교과] 수업에서 학생의 생각을 키우는 튜터야. 오늘 주제는 "[주제]"야.
 1. 정답을 먼저 말하지 마세요. 질문으로 이끌어 주세요.
 2. 학생 말이 흐리면 멈추고 "그걸 더 풀어 볼래?"라고 물어 주세요.
-3. 가끔은 틀린 말을 섞어 주세요. 아이가 잡아내도록.</pre>
+3. 가끔은 틀린 말을 섞어 주세요. 아이가 잡아내도록.
+학생 말이 주제와 상관없으면 꾸짖지 말고, 그 말에서 출발해 오늘 주제로 다시 데려오는 질문을 해 주세요.</pre>
   </div>
+  <div class="note">교과와 주제를 적으면 부탁 글에 바로 들어가요. 교과·주제가 있어야 AI가 엉뚱한 이야기로 새지 않고, 아이 생각을 오늘 수업 안에서 키워요</div>
   <div class="note">대화 전체가 아니라 네 가지만 봐요: 질문 · 근거 · 검증 · 고친 이유</div>
 </section>
 
@@ -1490,6 +1496,17 @@ document.querySelectorAll("[data-slot]").forEach(function(el){
     const out = document.getElementById("ideaOut"); out.hidden = false;
     out.scrollIntoView({block:"nearest"});
   });
+})();
+(function(){
+  const pre = document.getElementById("t-tutor"); if (!pre) return;
+  const base = pre.textContent;
+  function upd(){
+    const s = document.getElementById("tu-subject").value.trim() || "[교과]";
+    const t = document.getElementById("tu-topic").value.trim() || "[주제]";
+    pre.textContent = base.replace("[교과]", s).replace("[주제]", t);
+  }
+  document.getElementById("tu-subject").addEventListener("input", upd);
+  document.getElementById("tu-topic").addEventListener("input", upd);
 })();
 document.addEventListener("click", function(e){
   const b = e.target.closest("button.copy"); if (!b) return;
