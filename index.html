@@ -261,6 +261,7 @@ function askGemini() {
   <div><p class="kicker">실습 1</p><h2>Gemini로 학습지 도구를 만들어요</h2></div>
   <ul class="dots">
     <li>학년·교과·단원·학습 목표만 적으면 학습지가 구글 문서로 나와요</li>
+    <li>쓰던 학습지나 교과서 PDF 링크를 넣으면 그것을 참고해요 (선택)</li>
     <li>순서: 생각 열기 → 개념 확인 → 근거 서술형 → 스스로 점검</li>
     <li>맨 뒤에 교사용 정답과 채점 포인트가 따로 붙어요</li>
   </ul>
@@ -288,11 +289,16 @@ Code.gs 전체 코드로 줘.</pre>
     <details class="code"><summary>코드 펼쳐 보기</summary><pre class="src" id="c-p1">/**
  * 실습 1: 학습지 제작 도구
  * - '설정' 시트: A열 항목, B열 값
- *   B2 학년 · B3 교과 · B4 단원 · B5 학습 목표 · B6 서술형 문항 수 · B8 만든 문서 링크
+ *   B2 학년 · B3 교과 · B4 단원 · B5 학습 목표 · B6 서술형 문항 수
+ *   B7 참고 자료 링크(비워도 돼요) · B8 만든 문서 링크
+ * - 참고 자료: 쓰던 학습지(구글 문서)나 교과서 PDF(드라이브)의 링크를 B7에 넣어요.
+ *   학습지면 형식과 말투를 따라 하고, 교과서면 그 내용만 근거로 문항을 써요.
  * - API 키는 코드에 쓰지 않아요. [프로젝트 설정 → 스크립트 속성]에 GEMINI_API_KEY로 넣어요.
  */
 
 const MODEL = 'gemini-flash-latest';
+const MAX_PDF_MB = 15;          // 한 번에 보낼 수 있는 PDF 크기예요. 더 크면 단원만 잘라 넣어요
+const MAX_DOC_CHARS = 200000;   // 구글 문서가 아주 길면 앞부분만 읽어요
 
 // ① 시트를 열면 메뉴가 생겨요.
 function onOpen() {
@@ -314,7 +320,7 @@ function setupSheet() {
     ['단원', '식물과 에너지 - 광합성'],
     ['학습 목표', '광합성에 필요한 물질과 만들어지는 물질을 설명할 수 있다.'],
     ['서술형 문항 수', 2],
-    ['', ''],
+    ['참고 자료', '(비워도 돼요) 쓰던 학습지 구글 문서나 교과서 PDF 링크'],
     ['만든 학습지', '']
   ]);
   sh.getRange('A1:B1').setFontWeight('bold').setBackground('#E6DEF8');
@@ -326,13 +332,24 @@ function setupSheet() {
 function makeWorksheet() {
   const sh = SpreadsheetApp.getActive().getSheetByName('설정');
   if (!sh) throw new Error("먼저 [학습지 도구 → 설정 시트 준비]를 눌러 주세요.");
-  const v = sh.getRange('B2:B6').getDisplayValues().map(function (r) { return r[0].trim(); });
+  const v = sh.getRange('B2:B7').getDisplayValues().map(function (r) { return r[0].trim(); });
   const info = { grade: v[0], subject: v[1], unit: v[2], goal: v[3], count: Number(v[4]) || 2 };
+  const ref = referencePart_(v[5]);   // 참고 자료가 없으면 null
 
-  const prompt = [
+  const lines = [
     '너는 ' + info.grade + ' ' + info.subject + ' 교사를 돕는 학습지 작성 도우미야.',
     '단원: ' + info.unit,
-    '학습 목표: ' + info.goal,
+    '학습 목표: ' + info.goal
+  ];
+  if (ref) {
+    lines.push(
+      '첨부한 참고 자료를 꼭 살펴봐.',
+      '- 선생님이 쓰던 학습지라면 그 형식·문항 모양·말투를 따라 해 줘.',
+      '- 교과서라면 이 단원에 맞는 부분의 내용만 근거로 문항을 써 줘.',
+      '- 참고 자료의 문장을 길게 그대로 옮기지 말고 새 문장으로 써 줘.'
+    );
+  }
+  lines.push(
     '아래 순서로 학생용 학습지를 써 줘. 중학생이 읽기 쉬운 말로 써.',
     '1. 생각 열기: 일상과 연결된 질문 1개',
     '2. 개념 확인: 짧게 답하는 문항 3개',
@@ -340,26 +357,48 @@ function makeWorksheet() {
     '4. 스스로 점검: "나는 ~할 수 있다" 체크리스트 3줄',
     '마지막에 "교사용" 제목 아래 정답과 채점 포인트를 써 줘.',
     '각 부분 제목은 "## "로 시작하고, 문항은 번호를 붙여 줘. 다른 설명은 쓰지 마.'
-  ].join('\n');
+  );
 
-  const text = callGemini_(prompt);
+  const text = callGemini_(lines.join('\n'), ref);
   const url = writeDoc_(info, text);
   sh.getRange('B8').setValue(url);
-  SpreadsheetApp.getUi().alert('학습지를 만들었어요! 설정 시트 B8의 링크를 눌러 확인해 주세요.');
+  SpreadsheetApp.getUi().alert('학습지를 만들었어요! 설정 시트 B8의 링크를 눌러 확인해 주세요.'
+    + (ref ? '\n(참고 자료를 함께 읽었어요)' : ''));
 }
 
 /* ---------- 내부 함수 ---------- */
 
-function callGemini_(prompt) {
+// B7 링크를 Gemini에게 보여 줄 모양으로 바꿔요. 구글 문서는 글자로, PDF는 파일째로 보내요.
+function referencePart_(link) {
+  const m = String(link || '').match(/[-\w]{25,}/);
+  if (!m) return null;
+  const file = DriveApp.getFileById(m[0]);
+  const mime = file.getMimeType();
+  if (mime === MimeType.GOOGLE_DOCS) {
+    const body = DocumentApp.openById(m[0]).getBody().getText().slice(0, MAX_DOC_CHARS);
+    return { text: '[참고 자료: ' + file.getName() + ']\n' + body };
+  }
+  if (mime === MimeType.PDF) {
+    const bytes = file.getBlob().getBytes();
+    if (bytes.length &gt; MAX_PDF_MB * 1024 * 1024) {
+      throw new Error('PDF가 ' + MAX_PDF_MB + 'MB보다 커요. 이 단원 쪽만 잘라서 넣거나, 실습 3 도구를 써 주세요.');
+    }
+    return { inlineData: { mimeType: 'application/pdf', data: Utilities.base64Encode(bytes) } };
+  }
+  throw new Error('참고 자료(B7)는 구글 문서나 PDF 링크로 넣어 주세요.');
+}
+
+function callGemini_(prompt, refPart) {
   const key = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
   if (!key) throw new Error('스크립트 속성에 GEMINI_API_KEY를 먼저 넣어 주세요.');
+  const parts = refPart ? [refPart, { text: prompt }] : [{ text: prompt }];
   const res = UrlFetchApp.fetch(
     'https://generativelanguage.googleapis.com/v1beta/models/' + MODEL + ':generateContent',
     {
       method: 'post',
       contentType: 'application/json',
       headers: { 'x-goog-api-key': key },
-      payload: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
+      payload: JSON.stringify({ contents: [{ parts: parts }] }),
       muteHttpExceptions: true
     });
   const data = JSON.parse(res.getContentText());
@@ -398,13 +437,14 @@ function writeDoc_(info, text) {
     <div class="cardlet"><b>기존 학습지 (구글 문서)</b><span>내가 쓰던 학습지의 형식과 말투를 그대로 따라 만들어요</span></div>
     <div class="cardlet"><b>교과서 PDF</b><span>교과서의 해당 쪽 내용만 근거로 문항을 써요</span></div>
   </div>
+  <div class="note">사본 시트와 위 완성 코드에는 이 기능이 이미 들어 있어요. Gemini로 직접 만든 코드라면 아래 부탁 글로 고쳐요</div>
   <ol class="steps">
     <li>쓰던 학습지(구글 문서)나 교과서 PDF를 내 드라이브에 둬요</li>
-    <li>아래 부탁 글을 Gemini에게 주고, 고친 전체 코드로 바꿔 붙여 넣어요</li>
-    <li>'설정' 시트 B7에 그 파일 링크를 붙여 넣고 [학습지 만들기]를 눌러요</li>
+    <li>'설정' 시트 B7(참고 자료)에 그 파일 링크를 붙여 넣어요. 비워 두면 예전처럼 만들어요</li>
+    <li>[학습지 만들기]를 눌러요. 처음 한 번은 드라이브 권한을 허용해요</li>
   </ol>
   <div class="block">
-    <div class="block-head"><span class="name">참고 자료를 읽게 하는 부탁 글<span class="hint">위 학습지 도구 코드와 함께 Gemini에게 줘요</span></span><button class="copy" data-copy="t-p1ref">복사</button></div>
+    <div class="block-head"><span class="name">참고 자료를 읽게 하는 부탁 글<span class="hint">직접 만든 코드와 함께 Gemini에게 줘요</span></span><button class="copy" data-copy="t-p1ref">복사</button></div>
     <pre class="prompt" id="t-p1ref">이 학습지 도구 코드를 고쳐 줘.
 - '설정' 시트 A7에 '참고 자료', B7에 구글 문서 또는 드라이브 PDF 링크를 넣게 해 줘. 비어 있으면 지금처럼 만들어.
 - 구글 문서면 글자를 읽어서, PDF면 Gemini에게 파일로 보내서 참고하게 해 줘.
@@ -413,7 +453,7 @@ function writeDoc_(info, text) {
 - API 키는 지금처럼 스크립트 속성 GEMINI_API_KEY에서 읽어 줘.
 Code.gs 전체 코드로 줘.</pre>
   </div>
-  <div class="warn">교과서 · 학습지 파일은 내 드라이브에만 두고 공유하지 않아요. 교과서 한 권 전체로 학기 학습지를 계속 만들려면 실습 3으로 가요</div>
+  <div class="warn">PDF는 15MB까지 넣을 수 있어요. 더 크면 이 단원 쪽만 잘라 넣어요. 교과서 · 학습지 파일은 내 드라이브에만 두고 공유하지 않아요. 교과서 한 권 전체로 학기 학습지를 계속 만들려면 실습 3으로 가요</div>
 </section>
 
 <section class="slide" id="p2">
