@@ -393,6 +393,27 @@ function writeDoc_(info, text) {
 }</pre></details>
   </div>
   <div class="note">마음에 안 드는 곳은 Gemini에게 "이렇게 고쳐 줘"라고 다시 말해요. 오류가 나면 오류 문장을 그대로 붙여 넣어요</div>
+  <h3>팁: 내 학습지나 교과서를 함께 넣을 수 있어요</h3>
+  <div class="cards">
+    <div class="cardlet"><b>기존 학습지 (구글 문서)</b><span>내가 쓰던 학습지의 형식과 말투를 그대로 따라 만들어요</span></div>
+    <div class="cardlet"><b>교과서 PDF</b><span>교과서의 해당 쪽 내용만 근거로 문항을 써요</span></div>
+  </div>
+  <ol class="steps">
+    <li>쓰던 학습지(구글 문서)나 교과서 PDF를 내 드라이브에 둬요</li>
+    <li>아래 부탁 글을 Gemini에게 주고, 고친 전체 코드로 바꿔 붙여 넣어요</li>
+    <li>'설정' 시트 B7에 그 파일 링크를 붙여 넣고 [학습지 만들기]를 눌러요</li>
+  </ol>
+  <div class="block">
+    <div class="block-head"><span class="name">참고 자료를 읽게 하는 부탁 글<span class="hint">위 학습지 도구 코드와 함께 Gemini에게 줘요</span></span><button class="copy" data-copy="t-p1ref">복사</button></div>
+    <pre class="prompt" id="t-p1ref">이 학습지 도구 코드를 고쳐 줘.
+- '설정' 시트 A7에 '참고 자료', B7에 구글 문서 또는 드라이브 PDF 링크를 넣게 해 줘. 비어 있으면 지금처럼 만들어.
+- 구글 문서면 글자를 읽어서, PDF면 Gemini에게 파일로 보내서 참고하게 해 줘.
+- 기존 학습지면 그 형식과 말투를 따라 하고, 교과서면 그 내용만 근거로 문항을 써 줘.
+- 교과서 문장을 길게 그대로 옮기지 말고 새 문장으로 써 줘.
+- API 키는 지금처럼 스크립트 속성 GEMINI_API_KEY에서 읽어 줘.
+Code.gs 전체 코드로 줘.</pre>
+  </div>
+  <div class="warn">교과서 · 학습지 파일은 내 드라이브에만 두고 공유하지 않아요. 교과서 한 권 전체로 학기 학습지를 계속 만들려면 실습 3으로 가요</div>
 </section>
 
 <section class="slide" id="p2">
