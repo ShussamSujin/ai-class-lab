@@ -134,7 +134,7 @@ footer{color:var(--muted);font-size:15px;padding:8px 0 0}
     <li class="grp" data-tab="tab-p1"><a data-tab="tab-p1" href="p1.html"><span class="no">실습 1</span>학습지 도구</a></li>
     <li class="grp" data-tab="tab-p2"><a data-tab="tab-p2" href="p2.html"><span class="no">실습 2</span>우리반 게시판 · 스튜디오</a><ol class="subs"><li><a href="p2.html#p2">우리반 게시판</a></li><li><a href="p2.html#studio0">2-1 스튜디오 기본 알기</a></li><li><a href="p2.html#studio">2-2 스튜디오가 글 읽기</a></li></ol></li>
     <li class="grp" data-tab="tab-p3"><a data-tab="tab-p3" href="p3.html"><span class="no">실습 3</span>교과서 학습지 생성기</a></li>
-    <li class="grp open" data-tab="tab-share"><a class="on" aria-current="page" data-tab="tab-share" href="share.html"><span class="no">나눔 · 평가</span>동료와 나누고 평가에 쓰기</a><ol class="subs"><li><a href="#share">동료와 나눠 쓰기</a></li><li><a href="#assess">평가에 쓰는 부탁</a></li><li><a href="#safe">안전하게 시작하기</a></li></ol></li>
+    <li class="grp open" data-tab="tab-share"><a class="on" aria-current="page" data-tab="tab-share" href="share.html"><span class="no">나눔 · 평가</span>웹 앱 나눔 · 평가에 쓰기</a><ol class="subs"><li><a href="#share">동료와 나눠 쓰기</a></li><li><a href="#assess">평가에 쓰는 부탁</a></li><li><a href="#safe">안전하게 시작하기</a></li></ol></li>
     <li class="grp" data-tab="tab-idea"><a data-tab="tab-idea" href="idea.html"><span class="no">마지막</span>내 교과 도구 구상</a></li>
   </ol>
 </nav>
@@ -160,6 +160,18 @@ footer{color:var(--muted);font-size:15px;padding:8px 0 0}
     <div class="cardlet"><b>③ 주소 다시 만들기(배포)</b><span>웹 앱 주소는 복사되지 않아요. [새 배포]로 내 주소를 만들고 자동 실행(트리거)도 다시 켜요</span></div>
   </div>
   <div class="warn">나누기 전에 확인해요: 시트에 학생 이름·이메일·성적이 남아 있지 않나요? 코드 안에 API 키를 직접 쓰지 않았나요?</div>
+  <h3>내가 만든 웹 앱을 웹 앱 나눔판에 올려요</h3>
+  <p class="quote">다른 선생님이 만든 웹 앱을 직접 눌러 보고, 내 수업에 맞게 가져가요</p>
+  <ol class="steps">
+    <li>앱스크립트에서 [배포 → 배포 관리]를 열고 웹 앱 주소(…/exec)를 복사해요</li>
+    <li>아래 [웹 앱 나눔판 열기]를 누르고 오른쪽 아래 ＋를 눌러요. 로그인 없이 누구나 올릴 수 있어요</li>
+    <li>제목에 웹 앱 이름, 본문에 한 줄 소개와 써 보는 방법을 적고, 교과를 골라요</li>
+    <li>링크 칸에 웹 앱 주소를 붙여 넣어요. 화면 캡처를 함께 올리면 더 잘 보여요</li>
+    <li>따라 만들 수 있게 시트 사본 주소(…/copy)도 본문에 함께 적어요</li>
+  </ol>
+  <div class="links"><span data-slot="apps"></span></div>
+  <div class="note">웹 앱 주소는 배포할 때 정한 사람만 열려요. "내 도메인 사용자"로 배포했다면 같은 학교 · senedu 계정만 열 수 있어요. 다른 곳 선생님은 함께 올린 사본 주소로 내 것을 만들어 써요</div>
+  <div class="warn">나눔판은 링크를 아는 누구나 볼 수 있어요. 학생 글이 담긴 화면은 이름이 보이지 않게 가리고 올려요. 시험용 글로 채운 화면이면 더 좋아요</div>
 </section>
 
 <section class="part"><span class="no">04</span><div><h2>정답이 아니라 과정의 증거를 봐요</h2><p>채점을 자동화해도, 평가는 자동화되지 않아요</p></div></section>
@@ -210,9 +222,10 @@ const LINKS = {
   copy1: "https://docs.google.com/spreadsheets/d/1hgnA0z1ZApfb-aKc9dLB1vYiLyLsKToez9lctDFfbIE/copy",
   copy2: "https://docs.google.com/spreadsheets/d/1cKZqJvybbBNSMvJFU3JQCY9L0biDn6hKtNk_CdEZZfM/copy",
   copy3: "https://docs.google.com/spreadsheets/d/1w0mEaVnQJ_Zqi0fAbwParKNHHpR2DUJZtEvOr4-WOrQ/copy",
-  ideas: "https://padlet.com/gajungssamzzang/padlet-s02634e6140xrfblrks7"
+  ideas: "https://padlet.com/gajungssamzzang/padlet-s02634e6140xrfblrks7",
+  apps:  "https://padlet.com/gajungssamzzang/1205"
 };
-const LABELS = {deck:"강의 슬라이드 보기", copy0:"실습 0 시트 사본 만들기", copy1:"학습지 도구 사본 만들기", copy2:"우리반 게시판 사본 만들기", copy3:"교과서 학습지 생성기 사본 만들기", ideas:"아이디어 나눔판(패들렛) 열기"};
+const LABELS = {deck:"강의 슬라이드 보기", copy0:"실습 0 시트 사본 만들기", copy1:"학습지 도구 사본 만들기", copy2:"우리반 게시판 사본 만들기", copy3:"교과서 학습지 생성기 사본 만들기", ideas:"아이디어 나눔판(패들렛) 열기", apps:"웹 앱 나눔판(패들렛) 열기"};
 document.querySelectorAll("[data-slot]").forEach(function(el){
   const k = el.dataset.slot, url = LINKS[k];
   if (url) {

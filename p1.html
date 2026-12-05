@@ -134,7 +134,7 @@ footer{color:var(--muted);font-size:15px;padding:8px 0 0}
     <li class="grp open" data-tab="tab-p1"><a class="on" aria-current="page" data-tab="tab-p1" href="p1.html"><span class="no">실습 1</span>학습지 도구</a></li>
     <li class="grp" data-tab="tab-p2"><a data-tab="tab-p2" href="p2.html"><span class="no">실습 2</span>우리반 게시판 · 스튜디오</a><ol class="subs"><li><a href="p2.html#p2">우리반 게시판</a></li><li><a href="p2.html#studio0">2-1 스튜디오 기본 알기</a></li><li><a href="p2.html#studio">2-2 스튜디오가 글 읽기</a></li></ol></li>
     <li class="grp" data-tab="tab-p3"><a data-tab="tab-p3" href="p3.html"><span class="no">실습 3</span>교과서 학습지 생성기</a></li>
-    <li class="grp" data-tab="tab-share"><a data-tab="tab-share" href="share.html"><span class="no">나눔 · 평가</span>동료와 나누고 평가에 쓰기</a><ol class="subs"><li><a href="share.html#share">동료와 나눠 쓰기</a></li><li><a href="share.html#assess">평가에 쓰는 부탁</a></li><li><a href="share.html#safe">안전하게 시작하기</a></li></ol></li>
+    <li class="grp" data-tab="tab-share"><a data-tab="tab-share" href="share.html"><span class="no">나눔 · 평가</span>웹 앱 나눔 · 평가에 쓰기</a><ol class="subs"><li><a href="share.html#share">동료와 나눠 쓰기</a></li><li><a href="share.html#assess">평가에 쓰는 부탁</a></li><li><a href="share.html#safe">안전하게 시작하기</a></li></ol></li>
     <li class="grp" data-tab="tab-idea"><a data-tab="tab-idea" href="idea.html"><span class="no">마지막</span>내 교과 도구 구상</a></li>
   </ol>
 </nav>
@@ -415,9 +415,10 @@ const LINKS = {
   copy1: "https://docs.google.com/spreadsheets/d/1hgnA0z1ZApfb-aKc9dLB1vYiLyLsKToez9lctDFfbIE/copy",
   copy2: "https://docs.google.com/spreadsheets/d/1cKZqJvybbBNSMvJFU3JQCY9L0biDn6hKtNk_CdEZZfM/copy",
   copy3: "https://docs.google.com/spreadsheets/d/1w0mEaVnQJ_Zqi0fAbwParKNHHpR2DUJZtEvOr4-WOrQ/copy",
-  ideas: "https://padlet.com/gajungssamzzang/padlet-s02634e6140xrfblrks7"
+  ideas: "https://padlet.com/gajungssamzzang/padlet-s02634e6140xrfblrks7",
+  apps:  "https://padlet.com/gajungssamzzang/1205"
 };
-const LABELS = {deck:"강의 슬라이드 보기", copy0:"실습 0 시트 사본 만들기", copy1:"학습지 도구 사본 만들기", copy2:"우리반 게시판 사본 만들기", copy3:"교과서 학습지 생성기 사본 만들기", ideas:"아이디어 나눔판(패들렛) 열기"};
+const LABELS = {deck:"강의 슬라이드 보기", copy0:"실습 0 시트 사본 만들기", copy1:"학습지 도구 사본 만들기", copy2:"우리반 게시판 사본 만들기", copy3:"교과서 학습지 생성기 사본 만들기", ideas:"아이디어 나눔판(패들렛) 열기", apps:"웹 앱 나눔판(패들렛) 열기"};
 document.querySelectorAll("[data-slot]").forEach(function(el){
   const k = el.dataset.slot, url = LINKS[k];
   if (url) {
