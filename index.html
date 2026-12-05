@@ -454,6 +454,67 @@ function writeDoc_(info, text) {
 Code.gs 전체 코드로 줘.</pre>
   </div>
   <div class="warn">PDF는 15MB까지 넣을 수 있어요. 더 크면 이 단원 쪽만 잘라 넣어요. 교과서 · 학습지 파일은 내 드라이브에만 두고 공유하지 않아요. 교과서 한 권 전체로 학기 학습지를 계속 만들려면 실습 3으로 가요</div>
+  <h3>팁: Gemini 대신 Claude를 쓸 수도 있어요</h3>
+  <div class="tablebox"><table>
+    <tr><th>칸</th><th>Gemini (오늘 실습)</th><th>Claude</th></tr>
+    <tr><td>키 받는 곳</td><td>AI Studio</td><td>console.anthropic.com (학교 계정과 따로 가입)</td></tr>
+    <tr><td>요금</td><td>무료 키가 있어요</td><td>무료 키가 없어요. 크레딧을 먼저 충전해요</td></tr>
+    <tr><td>자료가 가는 곳</td><td>구글</td><td>구글 밖(Anthropic)이에요. 학생 정보는 넣지 않아요</td></tr>
+    <tr><td>스크립트 속성 이름</td><td>GEMINI_API_KEY</td><td>CLAUDE_API_KEY</td></tr>
+  </table></div>
+  <ol class="steps">
+    <li>아래 함수를 Code.gs 맨 아래에 붙여 넣어요</li>
+    <li>makeWorksheet 안의 callGemini_( 를 callClaude_( 로 바꿔요</li>
+    <li>⚙ 스크립트 속성에 CLAUDE_API_KEY를 넣어요. 나머지(B7 참고 자료, 문서 만들기)는 그대로 써요</li>
+  </ol>
+  <div class="block">
+    <div class="block-head"><span class="name">callClaude_ 함수<span class="hint">Code.gs 맨 아래에 붙여 넣어요</span></span><button class="copy" data-copy="c-p1claude">코드 복사</button></div>
+    <details class="code"><summary>코드 펼쳐 보기</summary><pre class="src" id="c-p1claude">/**
+ * 팁: Gemini 대신 Claude로 학습지 만들기
+ * 1. 이 함수를 Code.gs 맨 아래에 붙여 넣어요.
+ * 2. makeWorksheet 안의 callGemini_(  를  callClaude_(  로 바꿔요.
+ * 3. [프로젝트 설정 → 스크립트 속성]에 CLAUDE_API_KEY를 넣어요. (console.anthropic.com에서 받아요)
+ * - Claude API는 무료 키가 없어요. 크레딧을 먼저 충전해야 해요.
+ * - 자료가 구글 밖(Anthropic)으로 가요. 학생 이름 · 성적은 넣지 않아요.
+ */
+
+const CLAUDE_MODEL = 'claude-haiku-5-5';   // 가장 싸고 빨라요. 더 똑똑하게: claude-sonnet-5-5, claude-opus-5-5
+
+function callClaude_(prompt, refPart) {
+  const key = PropertiesService.getScriptProperties().getProperty('CLAUDE_API_KEY');
+  if (!key) throw new Error('스크립트 속성에 CLAUDE_API_KEY를 먼저 넣어 주세요.');
+
+  const content = [];
+  if (refPart &amp;&amp; refPart.inlineData) {          // 교과서 PDF
+    content.push({ type: 'document',
+      source: { type: 'base64', media_type: 'application/pdf', data: refPart.inlineData.data } });
+  } else if (refPart &amp;&amp; refPart.text) {          // 구글 문서 글자
+    content.push({ type: 'text', text: refPart.text });
+  }
+  content.push({ type: 'text', text: prompt });
+
+  const res = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {
+    method: 'post',
+    contentType: 'application/json',
+    headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01' },
+    payload: JSON.stringify({
+      model: CLAUDE_MODEL,
+      max_tokens: 16000,
+      messages: [{ role: 'user', content: content }]
+    }),
+    muteHttpExceptions: true
+  });
+  const data = JSON.parse(res.getContentText());
+  if (res.getResponseCode() !== 200) {
+    throw new Error('Claude 호출 실패: ' + (data.error ? data.error.message : res.getResponseCode()));
+  }
+  if (data.stop_reason === 'refusal') throw new Error('Claude가 이 요청을 거절했어요. 부탁 글을 바꿔 보세요.');
+  return data.content.filter(function (b) { return b.type === 'text'; })
+                     .map(function (b) { return b.text; }).join('');
+}</pre></details>
+  </div>
+  <div class="note">모델은 claude-haiku-5-5가 가장 싸고 빨라요(학습지 한 장에 1원도 안 되는 수준). 더 꼼꼼한 글이 필요하면 claude-sonnet-5-5로 바꿔요</div>
+  <div class="warn">연수에서는 무료로 바로 따라 할 수 있는 Gemini로 해요. Claude는 학교에서 결제 · 개인정보 규정을 먼저 확인하고 써요</div>
 </section>
 
 <section class="slide" id="p2">
